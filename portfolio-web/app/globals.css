@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+/* Class-based dark mode for theme toggle */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light mode — "The Polished Professional" */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f8f9fa;
+  --text: #2f4f4f;
+  --text-heading: #006400;
+  --accent: #2e8b57;
+  --accent-hover: #267347;
+  --divider: #daa520;
+  --card-bg: #ffffff;
+  --card-border: #e8e8e8;
+  --link: #2e8b57;
+  --header-bg: rgba(255, 255, 255, 0.72);
+  --header-bg-stuck: rgba(255, 255, 255, 0.92);
+  /* Hero fade overlay: light mode = fade to white (no black line) */
+  --parallax-fade-rgb: 255, 255, 255;
+  /* Nav pill: subtle, on-theme active state */
+  --nav-pill-border: rgba(0, 0, 0, 0.08);
+  --nav-pill-bg: rgba(248, 249, 250, 0.95);
+  --nav-pill-bubble-bg: rgba(255, 255, 255, 0.9);
+  --nav-pill-bubble-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --nav-pill-active-text: #1a3d1a;
+}
+
+/* Dark mode — "The Creative Sage" */
+.dark {
+  --bg: #1c1f22;
+  --bg-alt: #25282c;
+  --text: #f5f5f5;
+  --text-heading: #f5f5f5;
+  --accent: #ffd700;
+  --accent-hover: #ffe44d;
+  --divider: #1a4d1a;
+  --card-bg: #25282c;
+  --card-border: #3a3e42;
+  --link: #ffd700;
+  --subtitle: #20b2aa;
+  --header-bg: rgba(37, 40, 44, 0.72);
+  --header-bg-stuck: rgba(37, 40, 44, 0.95);
+  /* Hero fade overlay: dark mode = fade to black */
+  --parallax-fade-rgb: 0, 0, 0;
+  /* Nav pill: soft glow active state, stays in dark theme */
+  --nav-pill-border: rgba(255, 255, 255, 0.06);
+  --nav-pill-bg: rgba(30, 33, 36, 0.92);
+  --nav-pill-bubble-bg: rgba(255, 215, 0, 0.18);
+  --nav-pill-bubble-shadow: 0 0 0 1px rgba(255, 215, 0, 0.12);
+  --nav-pill-active-text: #ffd700;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-text: var(--text);
+  --color-text-heading: var(--text-heading);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-divider: var(--divider);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.2s ease;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Cosmic gradient (purplish-blue) — when dark mode is on */
+html.dark body {
+  background-color: #060515;
+  background-image:
+    radial-gradient(20vw 20vw at 10% 10%, rgba(24, 70, 247, 0.15), transparent),
+    radial-gradient(50vw 50vw at 90% 30%, rgba(161, 0, 255, 0.08), transparent),
+    radial-gradient(40vw 40vw at 20% 90%, rgba(161, 69, 133, 0.27), transparent),
+    radial-gradient(30vw 30vw at 75% 70%, rgba(69, 86, 161, 0.27), transparent);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* Bridge: overlaps faded hero so transition is seamless (no hard line) */
+.content-bridge {
+  height: 10rem;
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: -6rem; /* overlap into the faded part of the hero */
+  padding-top: 6rem; /* keep content below from moving up */
+  /* Light mode: smooth gradient without black — transparent → light → page bg */
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.25) 30%,
+    rgba(255, 255, 255, 0.7) 55%,
+    var(--bg-alt) 100%
+  );
+}
+html.dark .content-bridge {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(6, 5, 21, 0.3) 20%,
+    rgba(6, 5, 21, 0.6) 50%,
+    transparent 85%,
+    transparent 100%
+  );
+}
+
+/* Focus for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Prose-style links */
+.prose a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Theme utility classes */
+.bg-page { background-color: var(--bg); }
+/* Light mode only: body gradient matching jumping triangle (blue, green, red/purple) */
+html:not(.dark) body.bg-page {
+  background-color: #f0f2f8;
+  background-image:
+    radial-gradient(50vw 50vw at 10% 15%, rgba(0, 0, 255, 0.12), transparent 55%),
+    radial-gradient(45vw 45vw at 90% 20%, rgba(0, 255, 0, 0.1), transparent 55%),
+    radial-gradient(50vw 50vw at 85% 85%, rgba(255, 0, 128, 0.1), transparent 55%),
+    radial-gradient(40vw 40vw at 15% 80%, rgba(0, 0, 255, 0.08), transparent 55%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+.bg-page-alt { background-color: var(--bg-alt); }
+.bg-card { background-color: var(--card-bg); }
+.text-body { color: var(--text); }
+.text-heading { color: var(--text-heading); }
+.text-accent { color: var(--accent); }
+.dark .text-subtitle { color: var(--subtitle); }
+.border-divider { border-color: var(--divider); }
+.border-card { border-color: var(--card-border); }
+/* Squishy buttons: hover stretch, active squash (high specificity so they beat Tailwind) */
+a.btn-primary,
+a.btn-secondary,
+.btn-primary,
+.btn-secondary,
+button {
+  transform-origin: center center;
+  transition: transform 0.12s ease-out, background-color 0.2s ease, filter 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+a.btn-primary:hover,
+a.btn-secondary:hover,
+.btn-primary:hover,
+.btn-secondary:hover,
+button:hover {
+  transform: scaleY(1.06) scaleX(1.02) !important;
+}
+a.btn-primary:active,
+a.btn-secondary:active,
+.btn-primary:active,
+.btn-secondary:active,
+button:active {
+  transform: scaleX(1.12) scaleY(0.94) !important;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #fff;
+}
+.dark .btn-primary {
+  color: #1c1f22;
+}
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  filter: brightness(1.05);
+}
+.btn-secondary {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+.btn-secondary:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+.dark .btn-secondary:hover {
+  background-color: rgba(255, 215, 0, 0.15);
+  color: var(--accent);
+}
+
+/* Section title with accent line */
+.section-title {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: -0.02em;
+}
+.section-title-accent {
+  display: block;
+  width: 3rem;
+  height: 0.25rem;
+  margin-top: 0.5rem;
+  background: linear-gradient(90deg, var(--accent), var(--divider));
+  border-radius: 2px;
+}
+.dark .section-title-accent {
+  background: linear-gradient(90deg, var(--accent), var(--subtitle));
+}
+
+/* Hero gradient / pattern — light: transparent so body gradient (triangle colors) shows through */
+.hero-pattern {
+  background-color: transparent;
+  background-image: 
+    linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, transparent 40%),
+    radial-gradient(ellipse at 20% 80%, rgba(0, 255, 0, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 0, 255, 0.04) 0%, transparent 50%);
+}
+.dark .hero-pattern {
+  background-color: var(--bg-alt);
+  background-image: 
+    linear-gradient(135deg, var(--bg) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, var(--accent)/0.08 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, var(--subtitle)/0.06 0%, transparent 50%);
+}
+
+/* Dark mode: let cosmic gradient show through content sections (blend, not solid) */
+html.dark .hero-pattern {
+  background-color: transparent;
+  background-image: 
+    linear-gradient(180deg, rgba(6, 5, 21, 0.4) 0%, transparent 25%, transparent 75%, rgba(6, 5, 21, 0.3) 100%),
+    radial-gradient(ellipse at 20% 80%, rgba(255, 215, 0, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(32, 178, 170, 0.04) 0%, transparent 50%);
+}
+html.dark .bg-page-alt,
+html.dark [class*="bg-page-alt"] {
+  background-color: transparent;
+}
+html.dark .bg-card,
+html.dark [class*="bg-card"] {
+  background-color: rgba(6, 5, 21, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+/* Card hover lift */
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12), 0 4px 8px -4px rgba(0, 0, 0, 0.06);
+}
+.dark .card-hover:hover {
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--accent)/0.2;
+}
+
+/* Stat number emphasis */
+.stat-value {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.dark .stat-value {
+  color: var(--accent);
+}
+
+/* Squircle shape for icons (no border) — SVG superellipse mask */
+.squircle {
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100 0C20 0 0 20 0 100s20 100 100 100 100-20 100-100S180 0 100 0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100 0C20 0 0 20 0 100s20 100 100 100 100-20 100-100S180 0 100 0Z'/%3E%3C/svg%3E");
+}
+
+/* Animated underline used in Projects CTA */
+.animated-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.animated-underline:hover svg path {
+  d: path("M 0,10 Q 50,-10 100,10");
+  animation: underline-wobble 0.6s ease infinite;
+}
+
+@keyframes underline-wobble {
+  0% {
+    d: path("M0,5 Q25,0 50,5 T100,5");
+  }
+  15% {
+    d: path("M0,10 Q50,-10 100,10");
+  }
+  30% {
+    d: path("M0,2 Q50,12 100,2");
+  }
+  45% {
+    d: path("M0,8 Q50,-5 100,8");
+  }
+  60% {
+    d: path("M0,4 Q50,8 100,4");
+  }
+  75% {
+    d: path("M0,6 Q50,3 100,6");
+  }
+  100% {
+    d: path("M0,5 Q25,0 50,5 T100,5");
+  }
+}
+
+.animated-underline__text {
+  position: relative;
+  display: inline-block;
+}
+
+.animated-underline__svg {
+  display: block;
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: -2px;
+  height: 6px;
+  width: calc(100% - 4px);
+  fill: none;
+  stroke: var(--underline-color, oklch(0.59 0.17 154));
+  stroke-width: 2;
+  stroke-linecap: round;
+  overflow: visible;
+}
+
+.animated-underline__path {
+  will-change: transform;
+}

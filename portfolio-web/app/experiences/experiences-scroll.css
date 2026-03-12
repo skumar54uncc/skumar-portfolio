@@ -1,0 +1,26 @@
+/* Experiences page – section and cards (no timeline animation) */
+
+.experiences-section {
+  position: relative;
+  padding-bottom: 4rem;
+}
+
+.experiences-section .experiences-container {
+  margin: 0 auto;
+  max-width: 56rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 4rem;
+}
+
+.experiences-section .experiences-title {
+  margin: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.experiences-section .experience-card {
+  opacity: 1;
+  transform: scale(1);
+}

@@ -1,0 +1,39 @@
+/* Masked inset border shine – pointer-following highlight on logo icons */
+
+.logo-shine {
+  position: relative;
+  --pointer-angle: 0;
+}
+
+.logo-shine::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 1px 0.8px hsl(0 0% 100% / 0.8) inset;
+  mask: linear-gradient(
+    calc(var(--pointer-angle) * 1deg),
+    #ffffff80,
+    #ffffff30 30% 60%,
+    #fff
+  );
+  -webkit-mask: linear-gradient(
+    calc(var(--pointer-angle) * 1deg),
+    #ffffff80,
+    #ffffff30 30% 60%,
+    #fff
+  );
+}
+
+.dark .logo-shine::after {
+  box-shadow: 0 0 1px 0.8px hsl(0 0% 100% / 0.6) inset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-shine::after {
+    mask: none;
+    -webkit-mask: none;
+    box-shadow: 0 0 1px 0.8px hsl(0 0% 100% / 0.25) inset;
+  }
+}

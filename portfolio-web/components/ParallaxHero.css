@@ -1,0 +1,167 @@
+/* Parallax hero — adapted from Osmo [https://osmo.supply/] */
+
+.parallax-hero {
+  --parallax-dark-rgb: 0, 0, 0;
+  position: relative;
+  z-index: 1;
+  /* Fade entire header toward bottom so it blends into next section (no hard line) */
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 35%,
+    rgba(0, 0, 0, 0.98) 50%,
+    rgba(0, 0, 0, 0.85) 65%,
+    rgba(0, 0, 0, 0.5) 80%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 35%,
+    rgba(0, 0, 0, 0.98) 50%,
+    rgba(0, 0, 0, 0.85) 65%,
+    rgba(0, 0, 0, 0.5) 80%,
+    transparent 100%
+  );
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+}
+
+.parallax-hero__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+.parallax-hero__visuals {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 120%;
+  overflow: hidden;
+}
+
+.parallax-hero__layers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Header images: flexible across mobile, tablet, desktop */
+.parallax-hero__layer-img {
+  pointer-events: none;
+  object-fit: cover;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Mobile: portrait-friendly framing, focal point upper-center */
+@media (max-width: 639px) {
+  .parallax-hero__layer-img {
+    object-position: center 35%;
+  }
+  .parallax-hero__header {
+    min-height: 100svh;
+    min-height: 100dvh;
+  }
+}
+
+/* Tablet */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .parallax-hero__layer-img {
+    object-position: center 40%;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .parallax-hero__layer-img {
+    object-position: center 40%;
+  }
+}
+
+.parallax-hero__layer-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 24vh;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  pointer-events: auto;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+@media (max-width: 639px) {
+  .parallax-hero__layer-title {
+    padding-top: 22vh;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+.parallax-hero__title {
+  margin: 0;
+  font-family: var(--font-parallax-title), var(--font-dm-sans), system-ui, sans-serif;
+  font-size: clamp(2.5rem, 11vw, 10rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f5f5f5;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+
+.parallax-hero__tagline {
+  margin: 0.5em 0 0;
+  font-size: clamp(0.9rem, 2vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(245, 245, 245, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Extra soft overlay at bottom — theme-aware: white in light mode, black in dark (no black line in light) */
+.parallax-hero__fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  width: 100%;
+  max-width: none;
+  height: 55%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(var(--parallax-fade-rgb), 0.92) 0%,
+    rgba(var(--parallax-fade-rgb), 0.5) 40%,
+    rgba(var(--parallax-fade-rgb), 0.15) 70%,
+    transparent 100%
+  );
+}
+
+/* No hard line — removed so hero and content blend */
+.parallax-hero__black-line {
+  display: none;
+}
